@@ -28,14 +28,6 @@ export interface StaticUser {
   feedback?: StaticUserFeedback
   address?: StaticUserAddress[]
   card?: StaticUserCard[]
-  passkeys?: StaticUserPasskey[]
-}
-export interface StaticUserPasskey {
-  credentialID: string
-  publicKey: string
-  counter?: number
-  transports?: string
-  aaguid?: string
 }
 export interface StaticUserSecurityQuestion {
   id: number
@@ -100,9 +92,4 @@ export interface StaticSecurityQuestions {
 }
 export async function loadStaticSecurityQuestionsData (): Promise<StaticSecurityQuestions[]> {
   return await loadStaticData('securityQuestions') as StaticSecurityQuestions[]
-}
-
-export type StaticTagGroups = Record<string, string[]>
-export async function loadStaticTagGroupsData (): Promise<StaticTagGroups> {
-  return await loadStaticData('tags') as StaticTagGroups
 }

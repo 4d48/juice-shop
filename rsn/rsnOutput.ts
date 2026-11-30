@@ -1,4 +1,4 @@
-import colors from '../lib/colors'
+import colors from 'colors/safe'
 import type { ChallengeDiff } from './rsnUtil'
 
 function printSuccess () {

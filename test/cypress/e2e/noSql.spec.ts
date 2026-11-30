@@ -153,11 +153,9 @@ describe('/rest/products/reviews', () => {
           const responseJson = await response.json()
           const reviewId = responseJson.data[0]._id
 
-          await Promise.all([
-            sendPostRequest(reviewId),
-            sendPostRequest(reviewId),
-            sendPostRequest(reviewId)
-          ])
+          void sendPostRequest(reviewId)
+          void sendPostRequest(reviewId)
+          void sendPostRequest(reviewId)
         }
       })
       cy.expectChallengeSolved({ challenge: 'Multiple Likes' })

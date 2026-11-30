@@ -12,8 +12,7 @@ ngAfterViewInit () {
             deluxePrice: product.deluxePrice,
             id: product.id,
             image: product.image,
-            description: product.description,
-            alternateImages: product.alternateImages
+            description: product.description
           })
         }
         for (const quantity of quantities) {
@@ -24,7 +23,6 @@ ngAfterViewInit () {
             continue
           }
           entry.quantity = quantity.quantity
-          entry.limitPerUser = quantity.limitPerUser
         }
         this.dataSource = new MatTableDataSource<ProductTableEntry>(dataTable)
         this.updatePageSizeOptions()

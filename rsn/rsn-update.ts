@@ -1,5 +1,5 @@
 import { readFiles, computeDiffs, writeToFile } from './rsnUtil'
-import colors from '../lib/colors'
+import colors from 'colors/safe'
 
 const keys = readFiles()
 computeDiffs(keys)

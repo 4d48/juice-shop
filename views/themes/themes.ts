@@ -54,10 +54,10 @@ export const themes = {
     primDark: '#BF360C'
   },
   'lime-green': {
-    bgColor: '#3a3a3a',
+    bgColor: '#303030',
     textColor: '#000000',
-    navColor: '#a3b216',
-    primLight: '#c4d52b',
+    navColor: '#cddc39',
+    primLight: '#ddee48',
     primDark: '#97a621'
   },
   'neon-fire': {

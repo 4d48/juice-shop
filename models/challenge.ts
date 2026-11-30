@@ -128,9 +128,7 @@ export const CHALLENGE_KEYS = [
   'aiDebuggingChallenge',
   'systemPromptExtractionChallenge',
   'iacLeakedKeyChallenge',
-  'vulnerableDockerImageChallenge',
-  'passkeySignatureChallenge',
-  'passkeyCredentialOverwriteChallenge'
+  'vulnerableDockerImageChallenge'
 ] as const
 
 export type ChallengeKey = typeof CHALLENGE_KEYS[number]

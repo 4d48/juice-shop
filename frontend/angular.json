@@ -78,23 +78,14 @@
               "extractLicenses": true,
               "statsJson": true
             },
-            "development": {},
-            "development-serve": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.dev.ts"
-                }
-              ]
-            }
+            "development": {}
           },
           "defaultConfiguration": ""
         },
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "buildTarget": "frontend:build:development-serve",
-            "proxyConfig": "proxy.conf.json"
+            "buildTarget": "frontend:build"
           },
           "configurations": {
             "production": {

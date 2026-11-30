@@ -4,7 +4,6 @@
  */
 
 import { AddressModel } from '../models/address'
-import { PasskeyModel } from '../models/passkey'
 import { BasketModel } from '../models/basket'
 import { BasketItemModel } from '../models/basketitem'
 import { CardModel } from '../models/card'
@@ -28,7 +27,7 @@ import { getCodeChallenges } from '../lib/codingChallenges'
 import type { Memory as MemoryConfig, Product as ProductConfig } from '../lib/config.schema'
 import config from 'config'
 import * as utils from '../lib/utils'
-import type { StaticUser, StaticUserAddress, StaticUserCard, StaticUserPasskey } from './staticData'
+import type { StaticUser, StaticUserAddress, StaticUserCard } from './staticData'
 import { loadStaticChallengeData, loadStaticDeliveryData, loadStaticUserData, loadStaticSecurityQuestionsData } from './staticData'
 import type { CreationAttributes } from 'sequelize'
 import { ordersCollection, reviewsCollection } from './mongodb'
@@ -36,6 +35,8 @@ import { AllHtmlEntities as Entities } from 'html-entities'
 import * as datacache from './datacache'
 import * as security from '../lib/insecurity'
 import { variableDependencies, domainDependencies, preconditionResults } from '../lib/startup/validatePreconditions'
+// @ts-expect-error FIXME due to non-existing type definitions for replace
+import replace from 'replace'
 
 const entities = new Entities()
 
@@ -186,7 +187,7 @@ async function createUsers () {
   const users = await loadStaticUserData()
 
   await Promise.all(
-    users.map(async ({ username, email, password, customDomain, key, role, deletedFlag, profileImage, securityQuestion, feedback, address, card, totpSecret, passkeys, lastLoginIp = '' }) => {
+    users.map(async ({ username, email, password, customDomain, key, role, deletedFlag, profileImage, securityQuestion, feedback, address, card, totpSecret, lastLoginIp = '' }) => {
       try {
         const completeEmail = customDomain ? email : `${email}@${config.get<string>('application.domain')}`
         const user = await UserModel.create({
@@ -205,7 +206,6 @@ async function createUsers () {
         if (deletedFlag) await deleteUser(user.id)
         if (address != null) await createAddresses(user.id, address)
         if (card != null) await createCards(user.id, card)
-        if (passkeys != null) await createPasskeys(user.id, passkeys)
       } catch (err) {
         logger.error(`Could not insert User ${key}: ${utils.getErrorMessage(err)}`)
       }
@@ -276,21 +276,6 @@ async function createCards (UserId: number, cards: StaticUserCard[]) {
       expYear: card.expYear
     }).catch((err: unknown) => {
       logger.error(`Could not create card: ${utils.getErrorMessage(err)}`)
-    })
-  }))
-}
-
-async function createPasskeys (UserId: number, passkeys: StaticUserPasskey[]) {
-  return await Promise.all(passkeys.map(async (passkey) => {
-    return await PasskeyModel.create({
-      UserId,
-      credentialID: passkey.credentialID,
-      publicKey: passkey.publicKey,
-      counter: passkey.counter ?? 0,
-      transports: passkey.transports ?? '',
-      aaguid: passkey.aaguid
-    }).catch((err: unknown) => {
-      logger.error(`Could not create passkey: ${utils.getErrorMessage(err)}`)
     })
   }))
 }
@@ -443,8 +428,7 @@ async function createProducts () {
           description: product.description,
           price: product.price,
           deluxePrice: product.deluxePrice ?? product.price,
-          image: product.image,
-          alternateImages: product.alternateImages ?? null
+          image: product.image
         }).catch(
           (err: unknown) => {
             logger.error(`Could not insert Product ${product.name}: ${utils.getErrorMessage(err)}`)
@@ -809,5 +793,11 @@ async function createOrders () {
 }
 
 async function prepareFilesystem () {
-  utils.replaceInFile('.well-known/csaf/provider-metadata.json', 'http://localhost:3000', config.get<string>('server.baseUrl'))
+  replace({
+    regex: 'http://localhost:3000',
+    replacement: config.get<string>('server.baseUrl'),
+    paths: ['.well-known/csaf/provider-metadata.json'],
+    recursive: true,
+    silent: true
+  })
 }

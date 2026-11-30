@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: MIT
  */
 
-import { Component, ChangeDetectionStrategy } from '@angular/core'
+import { Component, NgZone, inject, ChangeDetectionStrategy } from '@angular/core'
+import { Router } from '@angular/router'
 import { AddressComponent } from '../address/address.component'
 
 @Component({
@@ -14,5 +15,13 @@ import { AddressComponent } from '../address/address.component'
   imports: [AddressComponent]
 })
 export class AddressSelectComponent {
-  public readonly showNextButton = true
+  private readonly router = inject(Router)
+  private readonly ngZone = inject(NgZone)
+
+  public addressId: any = undefined
+  public showNextButton = true
+
+  getMessage (id) {
+    this.addressId = id
+  }
 }
