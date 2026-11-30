@@ -67,6 +67,12 @@ config/*.yml
 # System Files
 .DS_Store
 
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
 # Misc
 .playwright-mcp/
 cypress/screenshots/
+owasp_result/dependency-check-report.html
